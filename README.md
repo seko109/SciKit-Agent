@@ -6,7 +6,22 @@
 
 ## 开发环境
 
-使用 Windows、VS Code、PowerShell 和 Python。用 VS Code 打开本文件所在的根目录，保留 `pi/` 作为独立的上游源码目录。工作区使用 UTF-8，README 带有 UTF-8 编码标记（BOM）。
+用 VS Code 打开项目根目录，按[开发手册第 04 节](ResearchPilot.md)在每台电脑分别创建 `.venv` 并选择解释器。工作区使用 UTF-8，README 保留 BOM。
+
+| 平台 | 终端 | 项目解释器 |
+|---|---|---|
+| Windows | PowerShell | `.\.venv\Scripts\python.exe` |
+| macOS | zsh | `./.venv/bin/python` |
+
+## 换电脑时如何接续
+
+首次在另一台电脑上用 VS Code 克隆同一个 GitHub 仓库，打开根目录。日常交替开发时使用同一分支。
+
+- 开始时说「同步项目，恢复记忆，继续开发」。拉取后先看[交接](HANDOFF.md)和[进度](PROGRESS.md)，再按[协作约定](AGENTS.md)核对代码、测试和[长期决策](DECISIONS.md)。
+- 结束时说「保存记忆并同步到 GitHub」。确认推送成功后，另一台电脑才可拉取这些记录。只想在本机保存时说「保存项目记忆」。
+- 两台电脑同时工作时，先约定各自的任务和文件，使用不同分支。合并后再从共同分支接续。
+
+GitHub 共享已推送的代码和文字摘要。独立对话不会实时互通，本机环境和验证结果也需分别确认。
 
 ## 从这里开始
 
@@ -18,13 +33,6 @@
 
 ## 仓库说明
 
-根目录用于科研应用开发。`pi/` 是独立的 [Pi 上游仓库](https://github.com/earendil-works/pi)，本次参考版本为 `4b44326bab8976c5dde4b2e33a23dab67460187c`。应用代码放在它外面，方便单独升级。
-
-目前外层 Git 只记录了 Pi 的提交指针，缺少 `.gitmodules`。新克隆的项目可能没有 Pi 源码。需要查阅同版源码且目标路径不存在或为空时，可在项目根目录执行以下命令。已有本地克隆时跳过。
-
-~~~powershell
-git clone https://github.com/earendil-works/pi.git pi
-git -C pi switch --detach 4b44326bab8976c5dde4b2e33a23dab67460187c
-~~~
+根仓库从提交 `c736848` 起直接跟踪 [Pi 上游](https://github.com/earendil-works/pi) 的源码快照，原参考提交为 `4b44326bab8976c5dde4b2e33a23dab67460187c`。正常克隆即可获得 `pi/`，无需另行克隆。科研应用代码放在该目录之外。
 
 发布前需确定依赖分发方式并完成干净环境验证。真实论文、实验记录、密钥和会话记录不随项目分发。

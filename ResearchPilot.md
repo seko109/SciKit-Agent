@@ -1,6 +1,6 @@
 # ResearchPilot｜科研文献助手开发手册
 
-规划版 1.1 · 2026-12-22 · Windows / VS Code / Python + Pi · SciKit-Agent 文献模块
+规划版 1.1 · 2026-12-22 · Windows 或 macOS / VS Code / Python + Pi · SciKit-Agent 文献模块
 
 > 第一项任务只做一件事。输入一篇可复制文字的 PDF，输出带物理页码的文本，能从结果回到原文核对。第 1 周不需要 API 密钥、显卡或向量数据库。
 
@@ -8,7 +8,7 @@
 
 1. 用 VS Code 打开本文件所在的项目根目录。先看 [需求与接入设计](REQUIREMENTS.md)。科研代码与 pi/ 并列，不再嵌套新项目。
 2. 先读第 02、03 节。复制第 09 节的「首次开工」提示词给 AI。一次只做一个能验证的任务。
-3. 每次结束更新已有的 [PROGRESS.md](PROGRESS.md)，可参考第 10 节。下次开新对话时附上任务编号和脱敏报错。
+3. 每次结束更新已有的 [PROGRESS.md](PROGRESS.md)，可参考第 10 节。换设备前更新 [HANDOFF.md](HANDOFF.md)，长期决定记录在 [DECISIONS.md](DECISIONS.md)。
 4. 每周六按第 07 节验收。遇到实验、课程或组会，按完成情况顺延。12 周是预算，允许扩展到 16 周。
 
 **此文件描述计划，尚未实现任何软件功能。** 下文的命令、字段和指标是约定与建议目标。以项目中实际代码和测试结果为准。
@@ -68,7 +68,7 @@
 
 ~~~text
 项目根目录/
-  pi/                    已有的 Pi 上游源码，独立维护
+  pi/                    根仓库跟踪的 Pi 源码快照
   AGENTS.md              人与 AI 的协作约定
   REQUIREMENTS.md        需求与接入设计
   pi-adapter/            W09 起按需创建，TypeScript 接入 Pi
@@ -115,9 +115,24 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 ~~~
 
-本机当前终端能运行 python，py -3 未找到解释器。创建虚拟环境后，在已安装 Python 扩展的 VS Code 中按 Ctrl+Shift+P，运行 `Python: Select Interpreter`，选择 `.\.venv\Scripts\python.exe`。新开终端，运行 `python -c "import sys; print(sys.executable)"` 核对路径。若未自动激活，直接使用上面的完整相对路径。最后一条命令要等有测试文件后再运行。「未收集到测试」不算通过。
+此前验证的 Windows 终端能运行 python，py -3 未找到解释器。创建虚拟环境后，在已安装 Python 扩展的 VS Code 中按 Ctrl+Shift+P，运行 `Python: Select Interpreter`，选择 `.\.venv\Scripts\python.exe`。新开终端，运行 `python -c "import sys; print(sys.executable)"` 核对路径。若未自动激活，直接使用上面的完整相对路径。最后一条命令要等有测试文件后再运行。「未收集到测试」不算通过。
 
-建议从第一天起排除以下内容。
+### macOS 初始环境示例
+
+在项目根目录的 zsh 中操作。已有可用的 `.venv` 时跳过创建，按需安装依赖，有测试后再运行最后一条命令。
+
+~~~zsh
+python3 --version
+python3 -m venv .venv
+./.venv/bin/python -m pip install pymupdf pytest
+./.venv/bin/python -m pytest -q
+~~~
+
+按 Cmd+Shift+P，运行 `Python: Select Interpreter`，选择 `./.venv/bin/python`。后文 Windows 命令中的项目解释器在 macOS 上替换为此路径。
+
+### 两台电脑的忽略规则
+
+创建环境或放入数据前先核对根目录 `.gitignore`。以下是建议配置，需单独落实。
 
 ~~~gitignore
 .venv/
@@ -229,7 +244,7 @@ data/
 ### 首次开工｜复制这段即可
 
 ~~~text
-你是我的 Python 编程教练和科研软件开发搭档。我在 Windows 上使用 VS Code，目前会基本语法和部分算法，正在练习独立开发。
+你是我的 Python 编程教练和科研软件开发搭档。我使用 VS Code，请按当前系统提供命令，目前会基本语法和部分算法，正在练习独立开发。
 请阅读当前项目的 ResearchPilot.md，只做第 03 节 D1，不要提前实现后续功能。
 先检查项目目录与解释器，已有文件不要覆盖。用中文说明整体数据流。我自己完成下面的任务，请只给第一个必要提示，等我提交代码后再审查。未经我要求不要代写。
 用 PyMuPDF 在测试临时目录生成两页 PDF，第一页只有 ALPHA，第二页只有 BETA。
@@ -242,7 +257,7 @@ data/
 ### 第二天起｜每次新对话
 
 ~~~text
-请先读 ResearchPilot.md 和 PROGRESS.md，再查看与当前任务有关的代码及测试。
+请按 AGENTS.md 恢复项目上下文，再查看与当前任务有关的代码及测试。
 今天有 100 分钟。根据最后一次实际验证结果，选择下一个最小任务。若进度与代码不一致，先指出差异。
 由我写出输入、输出、正常和失败例子并完成实现。请帮我检查遗漏，必要时提示一个下一步。
 测试用模拟数据，不读取私人资料。只有我明确要求改代码时才动手，沿用现有结构。
@@ -284,7 +299,7 @@ data/
 - 更新日期：
 - 当前任务：W01-D1
 - 状态：未开始
-- 当前项目目录和解释器：
+- 操作系统和解释器相对路径：
 - 这次要验证的行为：
 - 已完成并验证：
 - 改动文件：
