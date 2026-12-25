@@ -1,23 +1,22 @@
 # SciKit-Agent 开发进度
 
-当前任务 **W01-D1，尚未开始编码**。
+2026-12-25 · **W01-D1 已在 macOS 验收，W01-D2 尚未开始。**
 
 ## 已实现
 
-- 已建立[跨设备交接](HANDOFF.md)和[决策记录](DECISIONS.md)，同步流程见 [README](README.md)。双机接续尚未实测。
+- `researchpilot/pdf_reader.py` 中的 `read_pages(path)` 逐页返回记录，保留原始文字。物理页码从 1 开始，`paper_id` 暂用 `demo`，印刷页码暂为 `None`。
+- `researchpilot/__main__.py` 从命令行接收 PDF 路径，仅在显示时去除首尾空白。
+- `scripts/generate_demo.py` 生成三页演示样本。自动化测试独立生成两页临时样本，`pytest.ini` 指定测试目录和导入路径。
 
-## 已验证与待验证
+## 已验证
 
-- 已核对提交 `c736848`，根仓库直接跟踪 `pi/` 文件。
-- Windows 终端（2026-12-22）验证了 Python 3.11.3 和 Node.js 24.18.0。`py -3 --version` 报 No installed Python found!，`python --version` 成功。尚未确认 VS Code 项目解释器、PyMuPDF、pytest 或已安装 Pi 的版本。
-- macOS 的项目解释器和依赖待核验。两端均无科研功能测试结果。项目根目录尚无 Python 实现、测试或数据目录。
+macOS 项目解释器 `./.venv/bin/python`，Python 3.11.18、PyMuPDF 2.3、pytest 9.2.0。
 
-## 下一次只做 D1
+- `python -m pytest -q` 通过 1 项测试，出现 5 条弃用警告。断言覆盖记录数、物理页号、文字顺序和无串页。
+- 在临时目录生成并读取三页合成 PDF，输出依次为 `Page1: ALPHA`、`Page2: BETA`、`Page3: GAMMA`。新增第三页无需修改读取函数。
+- 易错点：`sys.argv[0]` 是程序入口，用户提供的路径在 `sys.argv[1]`。列表索引 0 对应物理页 1。
 
-- [ ] 先落实忽略规则，再按手册第 04 节配置环境并确认项目解释器。
-- [ ] 在测试临时目录生成两页 PDF，分别只写 ALPHA、BETA。
-- [ ] 本人实现 `read_pages(path: Path)`，按手册第 06 节返回两条记录，终端显示物理页号和文字。
-- [ ] 用本机项目解释器运行 `-m pytest -q`，核对页数、页号、文字顺序与无串页。记录实际解释器和结果。
-- [ ] 关掉助手，自己加第三页再运行，解释索引 0 和物理页 1 的关系。
+## 待验证与计划
 
-完成后记录改动、命令、结果、未验证项和一个易错点。下一项是 W01-D2 的 JSONL 写入和读回。
+- Windows 此前仅核实 Python 3.11.3 和 Node.js 24.18.0，尚未验证本次拉取、虚拟环境及测试。扫描件、复杂排版未验证。
+- 下一项为 W01-D2，计划按页写入 UTF-8 的 `pages.jsonl`，读回核对页数和原文。详见[交接记录](HANDOFF.md)。

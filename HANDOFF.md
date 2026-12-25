@@ -1,18 +1,19 @@
 # SciKit-Agent 会话交接
 
-每次交接替换本页，历史变化查 Git。详细验收记录见 [PROGRESS.md](PROGRESS.md)。
+2026-12-25 · `main` · W01-D1 已在 macOS 通过，下一项 W01-D2 尚未开始。详见[开发进度](PROGRESS.md)。
 
-## 当前任务
+## 换设备后先复现 D1
 
-`main` · W01-D1 · 尚未开始编码。目标是从两页合成 PDF 逐页提取文字，第 1 页只有 ALPHA，第 2 页只有 BETA。
+按[协作约定](AGENTS.md)核对分支和同步状态。在根目录选择本机项目虚拟环境，确认可导入 pymupdf 和 pytest。激活后运行以下命令。
 
-## 本次变更与待核实事项
+```sh
+python -m pytest -q
+python scripts/generate_demo.py
+python -m researchpilot data/demo.pdf
+```
 
-- macOS 端整理了双机协作流程和 Pi 源码说明。尚未在另一台电脑验证拉取、环境配置或测试。
-- 根目录 `.gitignore` 当前仅包含 `.vscode/`。创建虚拟环境或放入数据前，先按[手册第 04 节](ResearchPilot.md)补齐并验证忽略规则。本次仅改文档。
+预期 1 项测试通过，命令行依次显示第 1 至 3 页的 ALPHA、BETA、GAMMA。生成脚本会写入 `data/demo.pdf`，先确认该路径未存放需保留的文件。样本和虚拟环境不随 Git 同步。Windows 复现结果待记录。
 
-## 接手后的第一步
+## 下一次开发
 
-1. 按 [AGENTS.md](AGENTS.md) 核对分支、工作区和同步状态，确认已取得交接所对应的改动。
-2. 本人确认忽略规则和本机解释器，再实现 `read_pages(path: Path)`。助手协助核对环境、物理页号与文字顺序。
-3. 用合成样本验证，记录平台、命令、结果和未验证项。完成 D1 后停止。
+本人主写，助手提供提示和审查。确认继续 W01-D2 后，先讨论如何将 `read_pages()` 返回的每条字典写为一行 JSON。读回时核对页数和原始文字，保留换行符。暂不推进后续任务。
