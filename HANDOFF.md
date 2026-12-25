@@ -1,19 +1,19 @@
 # SciKit-Agent 会话交接
 
-2026-12-25 · `main` · W01-D1 已在 macOS 通过，下一项 W01-D2 尚未开始。详见[开发进度](PROGRESS.md)。
+2026-12-26 · main · W01-D2 已完成，当前 W01-D3。详见[开发进度](PROGRESS.md)。
 
-## 换设备后先复现 D1
+## 换设备后
 
-按[协作约定](AGENTS.md)核对分支和同步状态。在根目录选择本机项目虚拟环境，确认可导入 pymupdf 和 pytest。激活后运行以下命令。
+按[协作约定](AGENTS.md)同步并激活本机虚拟环境，在根目录运行 `python -m pytest -q`。macOS 已通过两项测试，Windows 尚待复现。测试自行生成样本，无需真实论文。
 
-```sh
-python -m pytest -q
-python scripts/generate_demo.py
-python -m researchpilot data/demo.pdf
-```
+## D3 已观察到的行为
 
-预期 1 项测试通过，命令行依次显示第 1 至 3 页的 ALPHA、BETA、GAMMA。生成脚本会写入 `data/demo.pdf`，先确认该路径未存放需保留的文件。样本和虚拟环境不随 Git 同步。Windows 复现结果待记录。
+用临时合成样本直接调用 `read_pages()`，未改动核心代码。
 
-## 下一次开发
+- 不存在的路径触发 `pymupdf.FileNotFoundError`，本机内置同名异常无法捕获它。
+- 损坏文件触发 `pymupdf.FileDataError`。需要密码的 PDF 在遍历时触发 `ValueError`。
+- 三页中第二页空白时，原文为空字符串，第三页 GAMMA 的物理页号仍为 3。
 
-本人主写，助手提供提示和审查。确认继续 W01-D2 后，先讨论如何将 `read_pages()` 返回的每条字典写为一行 JSON。读回时核对页数和原始文字，保留换行符。暂不推进后续任务。
+## 接下来只做 D3
+
+本人主写，先在 `tests/test_pdf_reader.py` 用 `tmp_path` 和 `pytest.raises` 验证缺失路径，再由命令行入口给出易读提示和非零退出码。随后覆盖加密、损坏和空白页。以上诊断与回归测试尚未实现。
