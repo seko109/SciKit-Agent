@@ -1,19 +1,13 @@
 # SciKit-Agent 会话交接
 
-2026-12-26 · main · W01-D2 已完成，当前 W01-D3。详见[开发进度](PROGRESS.md)。
+2026-12-26 · main · W01-D3 已在 macOS 验收，当前 W01-D4。详见[开发进度](PROGRESS.md)。
 
 ## 换设备后
 
-按[协作约定](AGENTS.md)同步并激活本机虚拟环境，在根目录运行 `python -m pytest -q`。macOS 已通过两项测试，Windows 尚待复现。测试自行生成样本，无需真实论文。
+按[协作约定](AGENTS.md)同步并激活本机虚拟环境，在根目录运行 `python -m pytest -q`。macOS 已通过 7 项测试，Windows 待复现。仅使用合成数据。
 
-## D3 已观察到的行为
+## D4 第一步
 
-用临时合成样本直接调用 `read_pages()`，未改动核心代码。
+本人主写，助手提供小提示并验证。按[手册第 03 节](ResearchPilot.md)用页面记录中的 `raw_text` 做字符串查找，命中时保留原记录的 `pdf_page` 并返回上下文。
 
-- 不存在的路径触发 `pymupdf.FileNotFoundError`，本机内置同名异常无法捕获它。
-- 损坏文件触发 `pymupdf.FileDataError`。需要密码的 PDF 在遍历时触发 `ValueError`。
-- 三页中第二页空白时，原文为空字符串，第三页 GAMMA 的物理页号仍为 3。
-
-## 接下来只做 D3
-
-本人主写，先在 `tests/test_pdf_reader.py` 用 `tmp_path` 和 `pytest.raises` 验证缺失路径，再由命令行入口给出易读提示和非零退出码。随后覆盖加密、损坏和空白页。以上诊断与回归测试尚未实现。
+已在临时三页样本中验证 `str.find()` 对 BETA 返回 -1、0、-1，对 DELTA 全部返回 -1。注意 0 是命中字符串开头，-1 才是未找到。下一步由本人在 `researchpilot/search.py` 编写查找函数，验证 BETA 只命中第 2 页，DELTA 返回空列表。检索代码尚未实现。

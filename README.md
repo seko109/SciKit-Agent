@@ -2,7 +2,7 @@
 
 面向科研阅读的本地助手。ResearchPilot 是第一个应用场景，先解决光电与激光通信论文中「这句话出自哪一页，在哪些条件下成立」的问题。
 
-**W01-D1、D2 已在 macOS 验证。** 命令行可逐页读取文字型 PDF。Python 模块 `researchpilot.jsonl_io` 提供 UTF-8 JSONL 写入与读回，Pi 适配层尚未实现。本人主写，AI 按需讲解、审查和协助排错。
+**W01-D1 至 D3 已在 macOS 验证。** 命令行可逐页读取文字型 PDF，保留空白页，并提示路径不存在、文件损坏或需要密码等问题。Python 模块 `researchpilot.jsonl_io` 提供 UTF-8 JSONL 写入与读回，Pi 适配层尚未实现。本人主写，AI 按需讲解、审查和协助排错。
 
 ## 开发环境
 
